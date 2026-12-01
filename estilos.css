@@ -1,0 +1,164 @@
+/* Hallmark · checked: 2026-12-01 · genre: modern-minimal · shape: app screen
+ * built: Claude para Las Jija$ · panel del equipo · v2.0.0 */
+
+/* ---------- Tokens (marca Las Jija$: azul noche + dorado, Poppins) ---------- */
+:root {
+  --azul: #0B1622;
+  --oro1: #D79E2B;
+  --oro2: #F8CD65;
+  --degradado: linear-gradient(90deg, #D79E2B 0%, #F8CD65 100%);
+  --fondo: #06080C;
+  --card: #0E131A;
+  --card2: #0B1016;
+  --suave: #151B24;
+  --borde: #1D2430;
+  --texto: #F2F4F7;
+  --muted: #9AA4B5;
+  --verde: #4ADE80;
+  --rojo: #F87171;
+  --jz: #F2BE4A;
+  --foco: #F8CD65;
+  --sobre-oro: #1A1200;
+  --sombra: 0 1px 2px rgba(0, 0, 0, .3);
+  --brillo: rgba(215, 158, 43, .14);
+  --barra: #2A3443;
+  --f-titulo: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radio: 18px;
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px; --e6: 32px;
+  --dur: 180ms;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+body {
+  font-family: var(--f-texto); font-size: 15px; line-height: 1.45;
+  background: var(--fondo); color: var(--texto);
+  -webkit-font-smoothing: antialiased; min-height: 100dvh;
+}
+[hidden] { display: none !important; }
+h1, h2 { font-family: var(--f-titulo); font-weight: 700; line-height: 1.2; overflow-wrap: break-word; min-width: 0; }
+h2 { font-size: 18px; }
+:is(a, button, input, [tabindex]):focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Marca ---------- */
+.marca { font-family: var(--f-titulo); font-style: italic; font-weight: 800; font-size: 24px; letter-spacing: -.5px; }
+.marca small { font-family: var(--f-texto); font-style: normal; font-weight: 600; font-size: 14px; color: var(--muted); margin-left: var(--e2); letter-spacing: 0; }
+.signo { background: var(--degradado); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- Botones ---------- */
+.btn { font: 600 14px var(--f-texto); border-radius: 12px; padding: 10px 18px; min-height: 44px; cursor: pointer; border: 1px solid transparent;
+  transition: background-color var(--dur) ease, border-color var(--dur) ease, transform var(--dur) ease; }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-oro { background: var(--degradado); color: var(--sobre-oro); }
+.btn-borde { background: transparent; color: var(--texto); border-color: var(--borde); }
+.btn-borde:hover { border-color: var(--muted); }
+
+/* ---------- Inicio de sesión ---------- */
+.login { min-height: 100dvh; display: grid; place-items: center; padding: var(--e5);
+  background: radial-gradient(900px 600px at 50% 0%, var(--brillo), transparent 60%), var(--fondo); }
+.login-caja { width: min(380px, 100%); display: grid; gap: var(--e4); padding: var(--e6) var(--e5);
+  background: var(--card); border: 1px solid var(--borde); border-radius: 22px; }
+.login-caja .marca { text-align: center; font-size: 30px; }
+.marca-sub { text-align: center; color: var(--muted); font-size: 13px; margin-top: calc(-1 * var(--e3)); }
+.login-caja h1 { font-size: 20px; margin-top: var(--e2); }
+.login-caja label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+.login-caja input { font: 500 16px var(--f-texto); color: var(--texto); background: var(--card2); border: 1px solid var(--borde);
+  border-radius: 12px; padding: 12px 14px; min-height: 46px; }
+.login-caja input:focus { border-color: var(--oro1); outline: none; }
+.login-caja input:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; }
+.error { color: var(--rojo); font-size: 13px; min-height: 18px; }
+.nota { color: var(--muted); font-size: 12px; text-align: center; }
+
+/* ---------- Panel ---------- */
+.panel { max-width: 1200px; margin-inline: auto; padding: var(--e5) var(--e5) var(--e6); }
+.cab { display: flex; align-items: center; gap: var(--e4); flex-wrap: wrap; margin-bottom: var(--e5); }
+.actualizado { color: var(--muted); font-size: 13px; margin-left: auto; }
+.contenido { display: grid; gap: var(--e5); }
+.aviso { padding: var(--e3) var(--e4); border-radius: 14px; background: var(--suave); color: var(--muted); font-size: 14px; }
+
+.bloque { background: var(--card); border: 1px solid var(--borde); border-radius: var(--radio); padding: var(--e5); box-shadow: var(--sombra); min-width: 0; }
+.bloque > h2 { margin-bottom: var(--e4); }
+.bloque-cab { display: flex; align-items: center; justify-content: space-between; gap: var(--e3); flex-wrap: wrap; margin-bottom: var(--e4); }
+.dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e5); }
+
+/* selector de periodo */
+.seg { display: inline-flex; gap: 2px; padding: 4px; border-radius: 14px; background: var(--card2); border: 1px solid var(--borde); flex-wrap: wrap; }
+.seg button { font: 600 13px var(--f-texto); color: var(--muted); background: none; border: 0; border-radius: 10px; padding: 8px 12px; min-height: 36px; cursor: pointer;
+  transition: background-color var(--dur) ease, color var(--dur) ease; }
+.seg button:hover { color: var(--texto); }
+.seg button.activo { background: var(--suave); color: var(--texto); }
+
+/* números grandes */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--e3); }
+.kpi { background: var(--card2); border: 1px solid var(--borde); border-radius: 14px; padding: var(--e4); min-width: 0; }
+.kpi span { display: block; color: var(--muted); font-size: 13px; }
+.kpi b { display: block; font: 700 30px/1.15 var(--f-titulo); margin-top: var(--e1); font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
+.kpi small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.kpi.oro b { color: var(--jz); }
+
+/* por producto */
+.productos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--e3); margin-top: var(--e3); }
+.prod { border: 1px solid var(--borde); border-left: 3px solid var(--c, var(--oro1)); border-radius: 14px; padding: var(--e4); display: grid; gap: var(--e2); min-width: 0; }
+.prod h3 { font: 600 15px var(--f-texto); }
+.prod dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e2) var(--e3); }
+.prod dt { color: var(--muted); font-size: 12px; }
+.prod dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* metas */
+.metas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--e3); }
+.meta { background: var(--card2); border: 1px solid var(--borde); border-radius: 14px; padding: var(--e4); display: grid; gap: var(--e2); }
+.meta-fila { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e3); }
+.meta-fila b { font: 700 24px var(--f-titulo); font-variant-numeric: tabular-nums; }
+.meta-fila span { color: var(--muted); font-size: 13px; }
+.barra { height: 8px; border-radius: 99px; background: var(--suave); overflow: hidden; }
+.barra i { display: block; height: 100%; width: 100%; background: var(--degradado); border-radius: 99px; transform-origin: left; }
+.meta.superada .barra i { background: var(--verde); }
+.meta small { color: var(--muted); font-size: 12px; }
+
+/* gráfico de 14 días */
+.grafico { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; align-items: end; height: 190px; padding-top: var(--e4); }
+.col { display: grid; grid-template-rows: auto 1fr auto; height: 100%; gap: 4px; text-align: center; min-width: 0; }
+.col em { font-style: normal; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.col .pista { display: flex; align-items: end; }
+.col .pista i { display: block; width: 100%; max-width: 40px; margin-inline: auto; border-radius: 6px 6px 0 0; background: var(--barra); min-height: 3px; transform-origin: bottom; }
+.col.hoy .pista i, .col:hover .pista i { background: var(--degradado); }
+.col span { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+/* JIJAZOS y tareas */
+.tabla { display: grid; }
+.fila { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: var(--e3); align-items: center; padding: var(--e3) 0; border-bottom: 1px solid var(--borde); font-variant-numeric: tabular-nums; }
+.fila:last-child { border-bottom: 0; }
+.fila.cab { color: var(--muted); font-size: 12px; padding-top: 0; }
+.fila b.ok { color: var(--verde); } .fila b.mal { color: var(--rojo); }
+.tarea { display: flex; justify-content: space-between; gap: var(--e3); padding: var(--e3) 0; border-bottom: 1px solid var(--borde); }
+.tarea:last-child { border-bottom: 0; }
+.tarea b { font-variant-numeric: tabular-nums; min-width: 32px; text-align: right; }
+.vacio { color: var(--muted); font-size: 14px; padding: var(--e3) 0; }
+.cuantos { color: var(--muted); font-size: 12px; }
+.resumen-tareas { color: var(--muted); font-size: 13px; margin-bottom: var(--e2); }
+
+/* sin ingresos: se esconde todo lo de soles */
+body.sin-dinero .solo-dinero { display: none !important; }
+
+/* carga */
+@keyframes pulso { 50% { opacity: .5; } }
+body.cargando .kpis:empty, body.cargando .metas:empty { min-height: 100px; border-radius: 14px; background: var(--suave); animation: pulso 1.4s ease-in-out infinite; }
+
+@media (max-width: 760px) {
+  .panel { padding: var(--e4) var(--e3) var(--e5); }
+  .bloque { padding: var(--e4); }
+  .dos { grid-template-columns: minmax(0, 1fr); }
+  .actualizado { order: 3; flex-basis: 100%; margin-left: 0; }
+  #btnSalir { margin-left: auto; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seg { width: 100%; }
+  .seg button { flex: 1 1 auto; }
+  .kpi b { font-size: 26px; }
+  .col span { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "jijas-equipo",
+  "private": true,
+  "type": "module",
+  "description": "Panel del equipo de Las Jija$: solo números, sin datos de clientes",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}
