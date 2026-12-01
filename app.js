@@ -51,12 +51,32 @@
   function pintar() {
     const d = estado.datos;
     $("#avisoVacio").hidden = !!d;
-    if (!d) { ["#metas", "#kpis", "#productos", "#grafico", "#jijazos", "#tareas"].forEach((s) => { $(s).innerHTML = ""; }); $("#actualizado").textContent = ""; return; }
+    if (!d) { ["#tres", "#metas", "#kpis", "#productos", "#grafico", "#jijazos", "#tareas"].forEach((s) => { $(s).innerHTML = ""; }); $("#actualizado").textContent = ""; return; }
     document.body.classList.toggle("sin-dinero", !d.con_dinero);
     const gen = new Date(d.generado);
     const min = Math.round((Date.now() - gen) / 60000);
     $("#actualizado").textContent = `Actualizado ${min < 1 ? "recién" : min < 60 ? `hace ${min} min` : `a las ${hora12(gen)}`}`;
-    pintarMetas(d); pintarPeriodo(d); pintarGrafico(d); pintarJijazos(d); pintarTareas(d);
+    pintarTres(d); pintarMetas(d); pintarPeriodo(d); pintarGrafico(d); pintarJijazos(d); pintarTareas(d);
+  }
+
+  // Hoy, ayer y este mes, lado a lado
+  function pintarTres(d) {
+    const P = d.periodos || {};
+    const col = (clave, titulo) => {
+      const p = P[clave];
+      if (!p) return "";
+      const rango = p.desde === p.hasta ? fechaCorta(p.desde) : `${fechaCorta(p.desde)} al ${fechaCorta(p.hasta)}`;
+      const fila = (et, v, extra = "") => `<div class="tres-fila ${extra}"><span>${et}</span><b>${v}</b></div>`;
+      return `<div class="tres-col">
+        <h3>${titulo} <small>${rango}</small></h3>
+        ${d.con_dinero ? fila("Ingresos", dinero(p.ingresos), "oro") : ""}
+        ${fila("Ventas", entero(p.ventas))}
+        ${fila("Consultas", entero(p.consultas))}
+        ${fila("Conversión", pct(p.conversion))}
+        ${(p.productos || []).filter((x) => x.ventas || x.consultas).map((x) => fila(esc(x.nombre), `${entero(x.ventas)} ventas${d.con_dinero ? ` · ${dinero(x.ingresos)}` : ""}`, "chica")).join("")}
+      </div>`;
+    };
+    $("#tres").innerHTML = col("hoy", "Hoy") + col("ayer", "Ayer") + col("mes", "Este mes");
   }
 
   function pintarMetas(d) {
