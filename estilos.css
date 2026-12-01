@@ -107,17 +107,32 @@ h2 { font-size: 18px; }
 .prod dt { color: var(--muted); font-size: 12px; }
 .prod dd { font-weight: 700; font-variant-numeric: tabular-nums; }
 
-/* hoy, ayer y este mes */
-.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e3); }
-.tres-col { background: var(--card2); border: 1px solid var(--borde); border-radius: 14px; padding: var(--e4); display: grid; gap: var(--e2); align-content: start; min-width: 0; }
-.tres-col h3 { font: 700 16px var(--f-titulo); display: flex; justify-content: space-between; align-items: baseline; gap: var(--e2); margin-bottom: var(--e1); }
-.tres-col h3 small { font: 500 12px var(--f-texto); color: var(--muted); }
-.tres-fila { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e3); padding-block: 6px; border-bottom: 1px solid var(--borde); }
-.tres-fila:last-child { border-bottom: 0; }
-.tres-fila span { color: var(--muted); font-size: 13px; }
-.tres-fila b { font-variant-numeric: tabular-nums; font-size: 18px; text-align: right; }
-.tres-fila.oro b { color: var(--jz); font: 700 24px var(--f-titulo); }
-.tres-fila.chica b { font-size: 13px; font-weight: 600; }
+/* resumen: hoy, ayer, 7 días, este mes y mes pasado */
+.periodos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--e3); }
+.per-col { background: var(--card2); border: 1px solid var(--borde); border-radius: 14px; padding: var(--e4); display: grid; gap: 2px; align-content: start; min-width: 0; }
+.per-col.es-hoy { border-color: color-mix(in srgb, var(--oro1) 55%, transparent); }
+.per-col h3 { font: 700 16px var(--f-titulo); display: flex; justify-content: space-between; align-items: baseline; gap: var(--e2); margin-bottom: var(--e2); flex-wrap: wrap; }
+.per-col h3 small { font: 500 12px var(--f-texto); color: var(--muted); }
+.per-fila { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e2); padding-block: 6px; border-bottom: 1px solid var(--borde); }
+.per-fila:last-child { border-bottom: 0; }
+.per-fila span { color: var(--muted); font-size: 13px; }
+.per-fila b { font-variant-numeric: tabular-nums; font-size: 17px; text-align: right; }
+.per-fila b small { font-weight: 500; color: var(--muted); font-size: 11px; }
+.per-fila.oro b { color: var(--jz); font: 700 22px var(--f-titulo); }
+.per-fila.chica { flex-direction: column; align-items: stretch; gap: 0; }
+.per-fila.chica b { font-size: 13px; font-weight: 600; text-align: left; }
+
+/* tabla de todos los días del mes */
+.tabla-dias { display: grid; }
+.td-fila { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(4, minmax(0, 1fr)); gap: var(--e3); padding: 10px var(--e2); border-bottom: 1px solid var(--borde); font-variant-numeric: tabular-nums; align-items: center; }
+.td-fila > :not(:first-child) { text-align: right; }
+.td-fila.cab { color: var(--muted); font-size: 12px; padding-top: 0; }
+.td-fila.hoy { background: var(--suave); border-radius: 10px; }
+.td-fila.quieto { color: var(--muted); }
+.td-fila.total { border-bottom: 0; border-top: 1px solid var(--muted); font-weight: 700; }
+.td-fila.total span:last-child { color: var(--jz); }
+body.sin-dinero .td-fila { grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr)); }
+.leyenda { display: flex; gap: var(--e4); color: var(--muted); font-size: 12px; }
 
 /* metas */
 .metas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--e3); }
@@ -131,9 +146,10 @@ h2 { font-size: 18px; }
 .meta small { color: var(--muted); font-size: 12px; }
 
 /* gráfico de 14 días */
-.grafico { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; align-items: end; height: 190px; padding-top: var(--e4); }
-.col { display: grid; grid-template-rows: auto 1fr auto; height: 100%; gap: 4px; text-align: center; min-width: 0; }
-.col em { font-style: normal; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.grafico { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; align-items: end; height: 220px; padding-top: var(--e4); }
+.col { display: grid; grid-template-rows: auto 1fr auto auto; height: 100%; gap: 3px; text-align: center; min-width: 0; }
+.col strong { font-size: 12px; font-variant-numeric: tabular-nums; }
+.col em { font-style: normal; font-size: 10px; color: var(--jz); font-variant-numeric: tabular-nums; min-height: 13px; writing-mode: vertical-rl; transform: rotate(180deg); justify-self: center; }
 .col .pista { display: flex; align-items: end; }
 .col .pista i { display: block; width: 100%; max-width: 40px; margin-inline: auto; border-radius: 6px 6px 0 0; background: var(--barra); min-height: 3px; transform-origin: bottom; }
 .col.hoy .pista i, .col:hover .pista i { background: var(--degradado); }
@@ -159,11 +175,14 @@ body.sin-dinero .solo-dinero { display: none !important; }
 @keyframes pulso { 50% { opacity: .5; } }
 body.cargando .kpis:empty, body.cargando .metas:empty { min-height: 100px; border-radius: 14px; background: var(--suave); animation: pulso 1.4s ease-in-out infinite; }
 
+@media (max-width: 1100px) { .periodos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   .panel { padding: var(--e4) var(--e3) var(--e5); }
   .bloque { padding: var(--e4); }
   .dos { grid-template-columns: minmax(0, 1fr); }
-  .tres { grid-template-columns: minmax(0, 1fr); }
+  .periodos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grafico { overflow-x: auto; grid-auto-columns: 22px; }
+  .td-fila { gap: var(--e2); padding-inline: 4px; font-size: 13px; }
   .actualizado { order: 3; flex-basis: 100%; margin-left: 0; }
   #btnSalir { margin-left: auto; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }

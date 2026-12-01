@@ -38,41 +38,27 @@
     <main class="contenido">
       <p id="avisoVacio" class="aviso" hidden>Todavía no llegan números. Se actualiza solo cada 10 minutos mientras el contador está prendido.</p>
 
-      <section class="bloque" aria-labelledby="tTres">
-        <h2 id="tTres">Hoy, ayer y este mes</h2>
-        <div id="tres" class="tres"></div>
-      </section>
-
-      <section class="bloque" id="bloqueMeta" aria-labelledby="tMeta">
+      <section class="bloque" aria-labelledby="tMeta">
         <h2 id="tMeta">Meta de hoy</h2>
         <div id="metas" class="metas"></div>
       </section>
 
-      <section class="bloque" aria-labelledby="tPeriodo">
-        <div class="bloque-cab">
-          <h2 id="tPeriodo">Cómo vamos</h2>
-          <div class="seg" id="periodos" role="tablist" aria-label="Periodo">
-            <button type="button" role="tab" data-p="hoy">Hoy</button>
-            <button type="button" role="tab" data-p="ayer">Ayer</button>
-            <button type="button" role="tab" data-p="7dias">7 días</button>
-            <button type="button" role="tab" data-p="mes">Este mes</button>
-            <button type="button" role="tab" data-p="mes_pasado">Mes pasado</button>
-          </div>
-        </div>
-        <div id="kpis" class="kpis"></div>
-        <div id="productos" class="productos"></div>
+      <section class="bloque" aria-labelledby="tPeriodos">
+        <h2 id="tPeriodos">Resumen</h2>
+        <div id="periodos" class="periodos"></div>
       </section>
 
-      <section class="bloque" aria-labelledby="tDias">
+      <section class="bloque" aria-labelledby="tGrafico">
         <div class="bloque-cab">
-          <h2 id="tDias">Últimos 14 días</h2>
-          <div class="seg" id="verDias" aria-label="Qué mostrar">
-            <button type="button" data-v="ventas">Ventas</button>
-            <button type="button" data-v="consultas">Consultas</button>
-            <button type="button" data-v="ingresos" class="solo-dinero">Ingresos</button>
-          </div>
+          <h2 id="tGrafico">Este mes, día por día</h2>
+          <p class="leyenda"><span class="ley-ventas">Ventas</span><span class="ley-ing solo-dinero">Ingresos encima de cada barra</span></p>
         </div>
         <div id="grafico" class="grafico" role="img"></div>
+      </section>
+
+      <section class="bloque" aria-labelledby="tTabla">
+        <h2 id="tTabla">Todos los días del mes</h2>
+        <div id="tablaDias"></div>
       </section>
 
       <div class="dos">
