@@ -13,27 +13,27 @@ ingresos (si lo permites), meta del día, últimos 14 días, JIJAZOS del mes por
 
 ## Publicarla (una sola vez)
 
-1. **Plan de Vercel:** el plan Hobby (gratis) es solo para uso personal no comercial. Para un negocio, Vercel pide el plan Pro.
-2. **Crear el proyecto en Vercel desde GitHub:** Vercel → **Add New → Project** → importa el repositorio **Xinfo** → **Deploy**
-   (no hay que cambiar nada: sin framework, sin comando de build). Cada cambio que se suba a GitHub se publica solo.
-   También se puede publicar desde la PC con `publicar-equipo.bat`.
-3. **Crear el almacén:** en Vercel → tu proyecto → **Storage** → **Create** → **Blob** → elige **Private** → conéctalo a este proyecto.
-4. **Claves** (Settings → Environment Variables):
-   - `EQUIPO_USUARIOS` = `usuario:contraseña` (para varias cuentas, separadas por comas: `usuario1:clave1,usuario2:clave2`).
-   - `SESION_SECRETO` = una clave larga al azar (`configurar-equipo.bat` te sugiere una).
-   - `SUBIR_TOKEN` = la clave que crea `configurar-equipo.bat`.
-5. **Volver a publicar** para que tome las claves: Deployments → ⋯ → **Redeploy**.
+1. **Vercel:** importa este repositorio (Add New → Project → Xinfo → Deploy). No hay que cambiar nada.
+2. **Almacén:** Storage → Create → **Blob** → **Private** → conéctalo al proyecto (con su clave de lectura y escritura).
+3. **Nada más en Vercel:** no hace falta poner claves a mano.
 
 ## Conectar tu PC
 
-1. En la carpeta de Jija$ Control, abre **`configurar-equipo.bat`** y pega la dirección de la página (`https://...vercel.app`).
-   Te pregunta si el equipo puede ver los ingresos en soles y te da la clave `SUBIR_TOKEN` para Vercel.
+1. En la carpeta de Jija$ Control abre **`configurar-equipo.bat`**: te pide la dirección del panel, el usuario
+   y la contraseña del equipo (una sola vez). La contraseña se convierte en una huella cifrada (scrypt) y solo
+   eso se sube; la clave para subir números la crea la PC sola.
 2. Cierra y abre el contador. En la ventana negra verás: `Panel del equipo: https://...`
 3. Para ver **exactamente** lo que se sube, abre **`ver-que-se-sube.bat`**.
 
+## Seguridad
+
+- La primera PC que se conecta queda registrada: ninguna otra puede subir números.
+- La contraseña nunca se guarda ni viaja; si la cambias con `configurar-equipo.bat`, las sesiones abiertas se cierran.
+- Página con política de seguridad estricta (solo su propio código), sin caché en los datos y sin indexar en Google.
+
 ## Quitarle el acceso a alguien
 
-Borra su `usuario:clave` de `EQUIPO_USUARIOS` en Vercel y vuelve a publicar. Pierde el acceso al instante, aunque tuviera la sesión abierta.
+Cambia la contraseña con `configurar-equipo.bat`: todos los que tenían la sesión abierta quedan fuera al instante.
 
 ## Apagarlo
 
